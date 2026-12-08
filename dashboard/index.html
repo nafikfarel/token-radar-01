@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:">
+  <title>Launch Ledger | Token Radar</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">◈</span> LAUNCH LEDGER</div>
+    <div id="snapshot"></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Token launch radar</h1>
+        <p>Compare hypothetical token values and plan a first protocol interaction.</p>
+      </div>
+      <div class="summary" id="summary"></div>
+    </section>
+    <div id="cohorts" class="cohorts" role="group" aria-label="Protocol cohort">
+      <button data-cohort="Watchlist">Watchlist</button>
+      <button data-cohort="Expansion">Expansion</button>
+      <button data-cohort="Recorded token">Recorded tokens</button>
+      <button data-cohort="All">All protocols</button>
+    </div>
+    <p id="cohort-note" class="note"></p>
+    <div class="filters">
+      <label>Protocol search<input id="search" type="search" placeholder="Name or slug"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Network<select id="network"><option value="">All networks</option></select></label>
+      <label>Sort by<select id="sort"><option value="value">Implied value ↓</option><option value="tvl">TVL ↓</option><option value="change">7-day change ↓</option><option value="age">Days tracked ↓</option><option value="name">Name A–Z</option></select></label>
+      <button id="reset">Reset filters</button>
+    </div>
+    <div class="workspace">
+      <section class="board" aria-label="Ranked protocols">
+        <header class="board-head"><h2>Protocol board</h2><span id="count" role="status"></span></header>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">TVL</th><th scope="col">7D</th><th scope="col">Implied value</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" hidden>No matching protocols. Try clearing a filter.</p>
+        </div>
+        <div class="paging"><button id="previous">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+      </section>
+      <aside id="detail" aria-label="Protocol detail"></aside>
+    </div>
+    <details class="method">
+      <summary>Valuation methodology and snapshot limits</summary>
+      <p>Implied value = TVL × peer multiple × momentum × maturity. The peer multiple blends the category and global median market-cap-to-TVL ratios from recorded tokens with positive market caps. The category weight is n / (n + 8); the multiple is capped to 0.12–2.50×.</p>
+      <p>Momentum is 1 plus the seven-day TVL change in decimal form, clipped to ±25%. Maturity rises linearly from 0.75× to 1.25× over 730 days since first tracking. Missing growth and age use 1×. Rank is global, with ties broken by slug.</p>
+      <p>Tracking age comes from DefiLlama’s first tracking date. Token status comes from its sealed snapshot. Expansion may include wrappers, versions or products with a token elsewhere. Implied values are conditional estimates. Activity budgets are spending limits and reward eligibility is unverified.</p>
+    </details>
+  </main>
+</body>
+</html>
